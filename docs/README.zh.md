@@ -1,22 +1,29 @@
 # dsh-movein
 
-[English](../README.md)
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/dsh-movein"><img alt="npm" src="https://img.shields.io/npm/v/dsh-movein?style=flat-square&color=4b6fff"></a>
-  <a href="https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="../LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square"></a>
-</p>
+[![npm](https://img.shields.io/npm/v/dsh-movein?style=flat-square&color=4b6fff)](https://www.npmjs.com/package/dsh-movein)
+[![CI](https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml/badge.svg)](https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml)
+[![stars](https://img.shields.io/github/stars/sjh9714/dsh-movein?style=flat-square)](https://github.com/sjh9714/dsh-movein/stargazers)
+[![MIT](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](../LICENSE)
 
 **用已有配置试试 [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)。**
 
 继续使用 Claude Code，同时在 DSH 里试试熟悉的技能。先预览，选择要应用的类别，再在新会话中完成一项小任务。来源文件与已有目标保持不变。
+
+[English](../README.md) · [第一次任务指南](./first-task.md#中文) · [完整兼容性表](./compat.md) · [Coding Agent 指令](https://github.com/sjh9714/dsh-movein/blob/main/docs/agent-setup.md#中文)
 
 ![DSH 原生设置页预览并应用 Claude Code 环境](./settings-demo.gif)
 
 这是 macOS 上真实 DSH `0.1.2-rc.1` Web host 与 dsh-movein `0.13.8` 的录屏，使用合成项目展示预览与应用。来源文件保持不变，迁入技能已逐字节核对；未运行模型任务。[完整录屏](./settings-demo.webm)。
 
 如果它节省了配置时间，欢迎 [Star dsh-movein](https://github.com/sjh9714/dsh-movein)。
+
+## 工作原理
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./migration-boundary-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./migration-boundary-light.png" />
+  <img alt="dsh-movein 预演、选择性应用与验证架构" src="./migration-boundary-light.png" />
+</picture>
 
 ## 在 DSH 设置中搬入
 

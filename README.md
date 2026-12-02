@@ -1,22 +1,29 @@
 # dsh-movein
 
-[中文](./docs/README.zh.md)
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/dsh-movein"><img alt="npm" src="https://img.shields.io/npm/v/dsh-movein?style=flat-square&color=4b6fff"></a>
-  <a href="https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square"></a>
-</p>
+[![npm](https://img.shields.io/npm/v/dsh-movein?style=flat-square&color=4b6fff)](https://www.npmjs.com/package/dsh-movein)
+[![CI](https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml/badge.svg)](https://github.com/sjh9714/dsh-movein/actions/workflows/ci.yml)
+[![stars](https://img.shields.io/github/stars/sjh9714/dsh-movein?style=flat-square)](https://github.com/sjh9714/dsh-movein/stargazers)
+[![MIT](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
 
 **Try [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) with the setup you already use.**
 
 Keep using Claude Code while you try its skills in DSH. Preview the changes, apply the parts you choose, and start a small task in a new DSH session. Source files and existing destinations stay untouched.
+
+[中文](./docs/README.zh.md) · [First-Task Walkthrough](./docs/first-task.md) · [Full Compatibility Matrix](./docs/compat.md) · [Coding Agent Prompt](https://github.com/sjh9714/dsh-movein/blob/main/docs/agent-setup.md)
 
 ![The native DSH settings page previews and applies a Claude Code setup](./docs/settings-demo.gif)
 
 Recorded from a real DSH `0.1.2-rc.1` Web host on macOS with a synthetic project and dsh-movein `0.13.8`. It shows preview and apply; the source was preserved and the imported skill was checked byte-for-byte. No model task ran. [Full screen recording](https://github.com/sjh9714/dsh-movein/blob/main/docs/settings-demo.webm).
 
 If this saves you setup time, [star dsh-movein](https://github.com/sjh9714/dsh-movein).
+
+## How dsh-movein works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/migration-boundary-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/migration-boundary-light.png" />
+  <img alt="dsh-movein dry-run preview, selective apply, and verification architecture" src="./docs/migration-boundary-light.png" />
+</picture>
 
 ## Import inside DSH
 
@@ -65,20 +72,16 @@ After a successful CLI apply, a human TTY asks `Star dsh-movein? (Enter = Yes) [
 
 ## Compatibility
 
-These DSH releases passed installation, authenticated Web startup, and removal in a fresh Linux `web` profile. This checks host/plugin loading, not model tasks, migrated-hook enforcement, or Windows Minimal TUI acceptance.
+Active CI continuously verifies installation, authenticated Web startup, and removal in a fresh Linux `web` profile against current DSH `0.2.2` releases. This checks host/plugin loading, not model tasks, migrated-hook enforcement, or Windows Minimal TUI acceptance.
 
-| DSH release | Install | Web start | Uninstall |
-| --- | --- | --- | --- |
-| `0.1.0-rc.8` | Compatible | Compatible | Compatible |
-| `0.1.1-rc.1` | Compatible | Compatible | Compatible |
-| `0.1.1-rc.2` | Compatible | Compatible | Compatible |
-| `0.1.2-alpha.3` | Compatible | Compatible | Compatible |
-| `0.1.2-alpha.4` | Compatible | Compatible | Compatible |
-| `0.1.2-alpha.5` | Compatible | Compatible | Compatible |
-| `0.1.2-rc.1` | Compatible | Compatible | Compatible |
-| `0.1.3-alpha.2` | Compatible | Compatible | Compatible |
+| DSH release | Install | Web start | Uninstall | CI lane |
+| --- | --- | --- | --- | --- |
+| `0.2.2-rc.5` | Compatible | Compatible | Compatible | Active CI |
+| `0.2.2-rc.4` | Compatible | Compatible | Compatible | Active CI |
+| `0.2.2-rc.3` | Compatible | Compatible | Compatible | Active CI |
+| `0.1.0-rc.8` .. `0.1.3-alpha.2` | Previously verified | Previously verified | Previously verified | Historical (`0.1.x` line) |
 
-DSH `0.1.3-alpha.2` adds the native `fs-ext` dependency for session file locking. Its build needs explicit approval when using pnpm; the [CI allowlist](.github/workflows/ci.yml) names this package individually and preserves strict build and release-age policies. No compatibility is claimed for the GitHub-only `0.1.3-alpha.1` release or untested newer alphas.
+Older `0.1.0-rc.8` through `0.1.3-alpha.2` releases were previously verified in CI before upstream `@deepseek-ai/cordis@4.1.0` broke unpinned `pnpm dlx` startup on `dsh-app-boot@0.1.x`. DSH `0.1.3-alpha.2` and newer require explicit `fs-ext` build approval under pnpm; the [CI allowlist](.github/workflows/ci.yml) names each native package individually and preserves strict build and release-age policies.
 
 On macOS, `0.1.3-alpha.2` also passed a separate local hoisted-host check, including the live doctor's HTML/JavaScript and cleanup probes. The pnpm 11 linked `dlx` layout can start through the official CLI but fail the isolated doctor's official-component resolution. Compare a separate local hoisted host in that case; do not delete the migration profile, inherit an arbitrary `NODE_PATH`, or disable package-manager checks.
 
