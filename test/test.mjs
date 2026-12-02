@@ -10,7 +10,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const cli = path.join(root, 'bin', 'cli.mjs');
 const packageManifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
-assert.strictEqual(packageManifest.dsh.compatibility.dsh, '>=0.1.0-rc.8 <0.2.0');
+assert.strictEqual(packageManifest.dsh.compatibility.dsh, '>=0.1.0-rc.8 <0.3.0');
 assert.deepStrictEqual(packageManifest.dsh.compatibility.dshReleases, {
   '0.1.0-rc.8': 'compatible',
   '0.1.1-rc.1': 'compatible',
@@ -20,6 +20,9 @@ assert.deepStrictEqual(packageManifest.dsh.compatibility.dshReleases, {
   '0.1.2-alpha.5': 'compatible',
   '0.1.2-rc.1': 'compatible',
   '0.1.3-alpha.2': 'compatible',
+  '0.2.2-rc.3': 'compatible',
+  '0.2.2-rc.4': 'compatible',
+  '0.2.2-rc.5': 'compatible',
 });
 assert.deepStrictEqual(packageManifest.dsh.compatibility.profiles, ['web']);
 assert.deepStrictEqual(packageManifest.os, ['darwin', 'linux', 'win32']);

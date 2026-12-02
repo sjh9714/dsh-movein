@@ -6,7 +6,7 @@ import { apply, parseRule, ruleMatches } from './index.js'
 const manifest = JSON.parse(fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 assert.strictEqual(manifest.engines.node, '>=22.13.0')
 assert.deepStrictEqual(manifest.os, ['darwin', 'linux', 'win32'])
-assert.strictEqual(manifest.dsh.compatibility.dsh, '>=0.1.0-rc.8 <0.2.0')
+assert.strictEqual(manifest.dsh.compatibility.dsh, '>=0.1.0-rc.8 <0.3.0')
 assert.deepStrictEqual(manifest.dsh.compatibility.dshReleases, {
   '0.1.0-rc.8': 'compatible',
   '0.1.1-rc.1': 'compatible',
@@ -14,6 +14,9 @@ assert.deepStrictEqual(manifest.dsh.compatibility.dshReleases, {
   '0.1.2-alpha.3': 'compatible',
   '0.1.2-alpha.4': 'compatible',
   '0.1.2-alpha.5': 'compatible',
+  '0.2.2-rc.3': 'compatible',
+  '0.2.2-rc.4': 'compatible',
+  '0.2.2-rc.5': 'compatible',
 })
 assert.deepStrictEqual(manifest.dsh.compatibility.profiles, ['web'])
 
