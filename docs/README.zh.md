@@ -19,11 +19,13 @@
 
 ## 工作原理
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./migration-boundary-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="./migration-boundary-light.png" />
-  <img alt="dsh-movein 预演、选择性应用与验证架构" src="./migration-boundary-light.png" />
-</picture>
+```mermaid
+flowchart LR
+  Src["Claude Code / Codex / OpenCode<br/>(来源文件保持不变)"] --> Preview["预演预览 (Dry-Run)<br/>按类别对比 · 冲突与不支持项"]
+  Preview --> Select["按类别选择应用<br/>技能 · 指令 · MCP · 代理"]
+  Select --> Dest["DSH 项目目标目录<br/>不覆盖已有目标文件"]
+  Dest --> Verify["新建 DSH 会话<br/>用小任务验证技能实际生效"]
+```
 
 ## 在 DSH 设置中搬入
 

@@ -19,11 +19,13 @@ If this saves you setup time, [star dsh-movein](https://github.com/sjh9714/dsh-m
 
 ## How dsh-movein works
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/migration-boundary-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/migration-boundary-light.png" />
-  <img alt="dsh-movein dry-run preview, selective apply, and verification architecture" src="./docs/migration-boundary-light.png" />
-</picture>
+```mermaid
+flowchart LR
+  Src["Claude Code / Codex / OpenCode<br/>(source stays untouched)"] --> Preview["Dry-Run Preview<br/>category diff · conflicts · unsupported"]
+  Preview --> Select["Selective Apply<br/>skills · instructions · MCP · agents"]
+  Select --> Dest["DSH Project Destination<br/>existing files preserved"]
+  Dest --> Verify["New DSH Session<br/>verify loaded skill on a small task"]
+```
 
 ## Import inside DSH
 
